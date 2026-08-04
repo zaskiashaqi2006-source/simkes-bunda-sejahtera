@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMKes — Poli Kandungan | Bunda Sejahtera Women's &amp; Children's Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pre-auth">
+
+<div id="splash">
+  <div class="splash-orb" style="width:120px;height:120px;top:8%;left:9%;"></div>
+  <div class="splash-orb" style="width:70px;height:70px;top:70%;left:14%;animation-delay:1.1s;"></div>
+  <div class="splash-orb gold" style="width:90px;height:90px;top:14%;right:11%;animation-delay:1.8s;"></div>
+  <div class="splash-orb gold" style="width:56px;height:56px;bottom:12%;right:16%;animation-delay:.5s;"></div>
+
+  <div class="splash-logo-wrap">
+    <img src="assets/logo.png" alt="Logo Bunda Sejahtera Women's &amp; Children's Hospital" class="brand-logo-img">
+  </div>
+  <div class="splash-word">SIM<span>Kes</span></div>
+  <div class="splash-sub">Sistem Informasi Manajemen Kesehatan</div>
+  <div class="splash-badge">POLI KANDUNGAN</div>
+  <div class="splash-hospital">Bunda Sejahtera<span> Women's &amp; Children's Hospital</span></div>
+
+  <div class="splash-ring-wrap">
+    <svg viewBox="0 0 120 120" class="splash-ring">
+      <circle cx="60" cy="60" r="52" class="ring-bg"/>
+      <circle cx="60" cy="60" r="52" class="ring-fill" id="ringFill"/>
+    </svg>
+    <div class="ring-percent" id="ringPercent">0%</div>
+  </div>
+  <div class="splash-loading-txt">Memuat sistem, mohon tunggu...</div>
+</div>
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-glow"></div>
+      <img src="assets/logo.png" alt="Logo Bunda Sejahtera Women's &amp; Children's Hospital" class="brand-logo-img login-logo-img">
+      <h1>Bunda Sejahtera</h1>
+      <p>Women's &amp; Children's Hospital</p>
+      <div class="login-tagline">Sistem Informasi Manajemen Kesehatan<br>Poli Kandungan &amp; Kebidanan</div>
+    </div>
+    <div class="login-form-wrap">
+      <div class="login-eyebrow">Portal Petugas</div>
+      <h2>Masuk ke SIMKes</h2>
+      <p class="login-desc">Silakan masuk menggunakan akun petugas poli untuk mengakses data pasien.</p>
+      <form id="loginForm" autocomplete="off">
+        <label class="login-label" for="loginUser">Username</label>
+        <input class="login-input" id="loginUser" type="text" placeholder="cth. admin" required>
+        <label class="login-label" for="loginPass">Kata Sandi</label>
+        <input class="login-input" id="loginPass" type="password" placeholder="••••••••" required>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="login-btn">Masuk</button>
+      </form>
+      <div class="login-demo">Demo akun &mdash; Username: <strong>admin</strong> · Kata sandi: <strong>bunda123</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="assets/logo.png" alt="Logo Bunda Sejahtera Women's &amp; Children's Hospital" class="brand-logo-img sidebar-logo-img">
+      </div>
+      <div>
+        <h1>Bunda Sejahtera</h1>
+        <p>Women's &amp; Children's Hospital</p>
+      </div>
+    </div>
+    <div class="poli-tag">Poli Kandungan &amp; Kebidanan</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-view="dashboard">Dashboard</button>
+      <button class="tab-btn" data-view="pasien">Data Pasien</button>
+      <button class="tab-btn" data-view="jadwal">Jadwal &amp; Antrian</button>
+      <button class="tab-btn" data-view="dokter">Data Dokter</button>
+      <button class="tab-btn" data-view="profil">Profil RS</button>
+    </nav>
+    <button class="logout-btn" id="logoutBtn" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Keluar
+    </button>
+
+    <footer class="side-footer">
+      <div class="author">Zaskia Shaqi</div>
+      <div class="nim">NIM 15124021</div>
+      <div class="tugas-desc">UAS domain Sistem Informasi — Bunda Sejahtera Women's &amp; Children's Hospital, Poli Kandungan &amp; Kebidanan</div>
+    </footer>
+  </aside>
+
+  <div class="content-area">
+  <main>
+
+  <div class="view active" id="view-dashboard">
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="dash-row">
+      <div class="panel-box">
+        <h3>Distribusi Usia Kehamilan Pasien Aktif</h3>
+        <div id="triChart"></div>
+      </div>
+      <div class="panel-box">
+        <h3>Aktivitas Terbaru</h3>
+        <ul class="mini-list" id="recentList"></ul>
+      </div>
+    </div>
+    <div class="panel-box" style="margin-top:20px;">
+      <h3>Kunjungan Pasien per Bulan</h3>
+      <div id="monthlyChart" class="monthly-chart"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-pasien">
+    <div class="layout">
+      <div class="list-panel">
+        <div class="list-head">
+          <div class="eyebrow">Daftar Pasien</div>
+          <div class="list-head-row">
+            <h2>Poli Kandungan</h2>
+            <div class="list-head-actions">
+              <button class="reset-btn" id="resetPatientsBtn" type="button" title="Kembalikan ke 20 data pasien awal">Reset</button>
+              <button class="add-btn" id="addPatientBtn" type="button">+ Tambah Pasien</button>
+            </div>
+          </div>
+          <input class="search" id="searchInput" placeholder="Cari nama atau no. rekam medis..." oninput="filterList()">
+        </div>
+        <div id="patientList"></div>
+      </div>
+      <div class="detail-panel" id="detailPanel"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-jadwal">
+    <div class="queue-header">
+      <h2>Antrian Hari Ini</h2>
+      <div class="date-chip" id="todayChip"></div>
+    </div>
+    <table class="q-table">
+      <thead><tr><th>No. Antrian</th><th>Nama Pasien</th><th>Jam</th><th>Dokter/Bidan</th><th>Status</th></tr></thead>
+      <tbody id="queueBody"></tbody>
+    </table>
+
+    <div class="section-label" style="margin-top:36px;">Jadwal Praktik Mingguan</div>
+    <div class="schedule-grid" id="scheduleGrid"></div>
+  </div>
+
+  <div class="view" id="view-dokter">
+    <div class="section-label" style="margin-top:0;">Tenaga Medis Poli Kandungan &amp; Kebidanan</div>
+    <div class="doctor-grid" id="doctorGrid"></div>
+  </div>
+
+  <div class="view" id="view-profil">
+    <div id="profilContent"></div>
+  </div>
+
+</main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="patientModalOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">Tambah Pasien Baru</h2>
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Tutup">&times;</button>
+    </div>
+    <form id="patientForm" class="modal-body">
+      <div class="section-label" style="margin-top:0;">Data Pribadi</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Nama Lengkap</label><input type="text" id="f_nama" required></div>
+        <div class="form-field"><label>NIK</label><input type="text" id="f_nik" required></div>
+        <div class="form-field"><label>Tempat, Tanggal Lahir</label><input type="text" id="f_ttl" placeholder="cth. Bandung, 05 Maret 1992" required></div>
+        <div class="form-field"><label>Usia</label><input type="number" id="f_usia" min="15" max="55" required></div>
+        <div class="form-field"><label>Golongan Darah</label>
+          <select id="f_gol"><option>O</option><option>A</option><option>B</option><option>AB</option></select>
+        </div>
+        <div class="form-field"><label>Agama</label><input type="text" id="f_agama" required></div>
+        <div class="form-field"><label>Status Pernikahan</label>
+          <select id="f_status"><option>Menikah</option><option>Belum Menikah</option></select>
+        </div>
+        <div class="form-field"><label>Nama Suami</label><input type="text" id="f_suami"></div>
+        <div class="form-field"><label>No. HP Suami</label><input type="text" id="f_noHpSuami"></div>
+        <div class="form-field"><label>Pekerjaan</label><input type="text" id="f_pekerjaan" required></div>
+        <div class="form-field"><label>Pekerjaan Suami</label><input type="text" id="f_pekerjaanSuami"></div>
+        <div class="form-field span2"><label>Alamat</label><input type="text" id="f_alamat" required></div>
+        <div class="form-field"><label>No. Telepon</label><input type="text" id="f_telp" required></div>
+        <div class="form-field"><label>Email</label><input type="email" id="f_email"></div>
+      </div>
+
+      <div class="section-label">Data Kebidanan</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Riwayat Obstetri (G P A)</label><input type="text" id="f_obstetri" placeholder="cth. G1P0A0" required></div>
+        <div class="form-field"><label>HPHT</label><input type="text" id="f_hpht" placeholder="cth. 12 Desember 2025" required></div>
+        <div class="form-field"><label>HPL</label><input type="text" id="f_hpl" placeholder="cth. 19 September 2026" required></div>
+        <div class="form-field"><label>Usia Kehamilan (minggu)</label><input type="number" id="f_usiaKehamilan" min="1" max="42" required></div>
+      </div>
+
+      <div class="section-label">Data Administrasi</div>
+      <div class="form-grid">
+        <div class="form-field"><label>No. BPJS / Asuransi</label><input type="text" id="f_noBpjs"></div>
+        <div class="form-field"><label>Metode Pembayaran</label>
+          <select id="f_metodeBayar"><option>Umum</option><option>BPJS Kesehatan</option><option>Asuransi Swasta (Prudential)</option><option>Asuransi Swasta (Allianz)</option></select>
+        </div>
+      </div>
+
+      <div class="section-label">Data Pemeriksaan</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Tekanan Darah</label><input type="text" id="f_tensi" placeholder="cth. 118/76 mmHg" required></div>
+        <div class="form-field"><label>Berat Badan</label><input type="text" id="f_bb" placeholder="cth. 60 kg" required></div>
+        <div class="form-field"><label>Tinggi Badan</label><input type="text" id="f_tb" placeholder="cth. 158 cm" required></div>
+        <div class="form-field"><label>Riwayat Alergi</label><input type="text" id="f_alergi" placeholder="Tidak ada"></div>
+        <div class="form-field span2"><label>Diagnosa / Keluhan</label><input type="text" id="f_diagnosa" required></div>
+        <div class="form-field"><label>Dokter Penanggung Jawab</label><select id="f_dokter"></select></div>
+        <div class="form-field"><label>Tanggal Kunjungan</label><input type="text" id="f_kunjungan" placeholder="cth. 21 Juli 2026" required></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn ghost" id="modalCancelBtn">Batal</button>
+        <button type="submit" class="modal-btn primary" id="modalSubmitBtn">Simpan Pasien</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="defaults.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
